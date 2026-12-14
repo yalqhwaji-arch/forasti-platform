@@ -1,0 +1,211 @@
+/* FORASTI | المرحلة الأولى: بيانات تجريبية وتفاعلات الواجهة */
+"use strict";
+
+const scholarships = [
+  {
+    id: 1,
+    name: "منحة فرصتي التجريبية للبكالوريوس",
+    country: "الأردن",
+    location: "عمّان، الأردن",
+    openingDate: "2026-12-01",
+    closingDate: "2027-02-28",
+    applicants: 128,
+    degree: "بكالوريوس",
+    funding: "تمويل تجريبي",
+    summary: "مثال توضيحي لمنحة جامعية مخصصة للطلاب الراغبين في استكمال دراستهم الجامعية.",
+    details: "هذه بيانات تجريبية لشرح طريقة عرض المنح داخل منصة فرصتي. يجب استبدال المعلومات ببيانات صادرة عن الجهة المانحة قبل نشر المنحة للطلاب.",
+    requirements: [
+      "أن يكون المتقدم حاصلاً على شهادة الثانوية العامة أو ما يعادلها.",
+      "تجهيز جواز سفر ساري المفعول.",
+      "إرفاق الشهادات وكشف الدرجات عند التقديم.",
+      "مراجعة الشروط النهائية لدى الجهة المانحة."
+    ],
+    officialUrl: "https://example.com"
+  },
+  {
+    id: 2,
+    name: "برنامج فرصتي التجريبي للدراسات العليا",
+    country: "تركيا",
+    location: "تركيا",
+    openingDate: "2027-01-10",
+    closingDate: "2027-04-30",
+    applicants: 64,
+    degree: "ماجستير",
+    funding: "حسب شروط البرنامج",
+    summary: "مثال توضيحي لبرنامج دراسات عليا يستهدف الخريجين الراغبين في متابعة تعليمهم.",
+    details: "هذا البرنامج تجريبي وغير مرتبط حالياً بجهة مانحة حقيقية. ستظهر تفاصيل الجهة الرسمية ورابطها بعد إدخال بيانات الفرصة المعتمدة.",
+    requirements: [
+      "الحصول على شهادة البكالوريوس.",
+      "إرفاق كشف الدرجات الجامعي.",
+      "إعداد سيرة ذاتية أكاديمية.",
+      "تقديم خطاب الدافع وأي وثائق إضافية تطلبها الجامعة."
+    ],
+    officialUrl: "https://example.com"
+  }
+];
+
+const $ = id => document.getElementById(id);
+const nav = $("mainNav");
+const mobileMenuButton = $("mobileMenuButton");
+const tabButtons = document.querySelectorAll(".nav-tab");
+const panels = document.querySelectorAll(".tab-panel");
+
+function scholarshipStatus(item) {
+  const now = new Date();
+  const opens = new Date(`${item.openingDate}T00:00:00`);
+  const closes = new Date(`${item.closingDate}T23:59:59`);
+  const daysToOpen = Math.ceil((opens - now) / 86400000);
+  if (now >= opens && now <= closes) return { key: "open", label: "مفتوحة الآن", css: "status-open" };
+  if (now < opens && daysToOpen <= 30) return { key: "soon", label: "تفتح قريباً", css: "status-soon" };
+  if (now < opens) return { key: "soon", label: "لم يحن موعد الفتح", css: "status-soon" };
+  return { key: "closed", label: "مغلقة", css: "status-closed" };
+}
+
+function formatDate(value) {
+  return new Intl.DateTimeFormat("ar", { year: "numeric", month: "long", day: "numeric" })
+    .format(new Date(`${value}T00:00:00`));
+}
+
+function safe(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[ch]);
+}
+
+function setupCountries() {
+  [...new Set(scholarships.map(item => item.country))].sort().forEach(country => {
+    const option = document.createElement("option");
+    option.value = country;
+    option.textContent = country;
+    $("countryFilter").appendChild(option);
+  });
+}
+
+function renderScholarships() {
+  const query = $("searchInput").value.trim().toLocaleLowerCase("ar");
+  const country = $("countryFilter").value;
+  const selectedStatus = $("statusFilter").value;
+
+  const filtered = scholarships.filter(item => {
+    const status = scholarshipStatus(item);
+    const haystack = `${item.name} ${item.country} ${item.location}`.toLocaleLowerCase("ar");
+    return haystack.includes(query)
+      && (!country || item.country === country)
+      && (!selectedStatus || status.key === selectedStatus);
+  });
+
+  $("scholarshipGrid").innerHTML = filtered.map(item => {
+    const status = scholarshipStatus(item);
+    return `
+      <article class="scholarship-card">
+        <div class="card-topline">
+          <span class="country-label">⌖ ${safe(item.location)}</span>
+          <span class="status-pill ${status.css}">${status.label}</span>
+        </div>
+        <h3>${safe(item.name)}</h3>
+        <p class="card-description">${safe(item.summary)}</p>
+        <div class="scholarship-meta">
+          <div class="meta-item"><small>موعد الفتح</small><strong>${formatDate(item.openingDate)}</strong></div>
+          <div class="meta-item"><small>موعد الإغلاق</small><strong>${formatDate(item.closingDate)}</strong></div>
+        </div>
+        <div class="card-footer">
+          <span class="applicants">المتقدمون: <strong>${item.applicants}</strong></span>
+          <button class="details-button" type="button" data-details="${item.id}">التفاصيل والتقديم ←</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  $("resultsCount").textContent = `عرض ${filtered.length} من ${scholarships.length}`;
+  $("emptyState").classList.toggle("hidden", filtered.length !== 0);
+}
+
+function openDetails(id) {
+  const item = scholarships.find(scholarship => scholarship.id === Number(id));
+  if (!item) return;
+  const status = scholarshipStatus(item);
+  $("modalContent").innerHTML = `
+    <span class="modal-kicker">تفاصيل الفرصة التعليمية</span>
+    <h2 class="modal-title" id="modalTitle">${safe(item.name)}</h2>
+    <span class="status-pill ${status.css}">${status.label}</span>
+    <p class="modal-summary">${safe(item.details)}</p>
+    <div class="modal-info-grid">
+      <div class="modal-info"><small>الدولة / الموقع</small><strong>${safe(item.location)}</strong></div>
+      <div class="modal-info"><small>الدرجة العلمية</small><strong>${safe(item.degree)}</strong></div>
+      <div class="modal-info"><small>تاريخ الفتح</small><strong>${formatDate(item.openingDate)}</strong></div>
+      <div class="modal-info"><small>تاريخ الإغلاق</small><strong>${formatDate(item.closingDate)}</strong></div>
+      <div class="modal-info"><small>نوع التمويل</small><strong>${safe(item.funding)}</strong></div>
+      <div class="modal-info"><small>عدد المتقدمين</small><strong>${item.applicants}</strong></div>
+    </div>
+    <h3 class="modal-section-title">الشروط والمتطلبات</h3>
+    <ul class="modal-list">${item.requirements.map(text => `<li>${safe(text)}</li>`).join("")}</ul>
+    <div class="modal-actions">
+      <a class="button button-gold" href="${safe(item.officialUrl)}" target="_blank" rel="noopener noreferrer">زيارة الرابط الرسمي</a>
+      <button class="button button-ghost" type="button" data-modal-close>إغلاق</button>
+    </div>
+    <p class="demo-note">هذه فرصة تجريبية. لا تستخدم الرابط أو المعلومات للتقديم الفعلي.</p>`;
+  $("scholarshipModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  $("closeModal").focus();
+}
+
+function closeDetails() {
+  $("scholarshipModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function switchTab(name) {
+  tabButtons.forEach(button => {
+    const active = button.dataset.tab === name;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  panels.forEach(panel => panel.classList.toggle("active", panel.id === name));
+  nav.classList.remove("open");
+  mobileMenuButton.setAttribute("aria-expanded", "false");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+tabButtons.forEach(button => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+document.querySelectorAll("[data-go-tab]").forEach(button => button.addEventListener("click", () => switchTab(button.dataset.goTab)));
+
+$("searchInput").addEventListener("input", renderScholarships);
+$("countryFilter").addEventListener("change", renderScholarships);
+$("statusFilter").addEventListener("change", renderScholarships);
+$("resetFilters").addEventListener("click", () => {
+  $("searchInput").value = "";
+  $("countryFilter").value = "";
+  $("statusFilter").value = "";
+  renderScholarships();
+});
+
+$("scholarshipGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-details]");
+  if (button) openDetails(button.dataset.details);
+});
+$("closeModal").addEventListener("click", closeDetails);
+$("scholarshipModal").addEventListener("click", event => {
+  if (event.target === $("scholarshipModal") || event.target.closest("[data-modal-close]")) closeDetails();
+});
+
+mobileMenuButton.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  mobileMenuButton.setAttribute("aria-expanded", String(open));
+});
+
+function toggleContact(force) {
+  const open = typeof force === "boolean" ? force : $("contactPopover").classList.contains("hidden");
+  $("contactPopover").classList.toggle("hidden", !open);
+  $("contactFloat").setAttribute("aria-expanded", String(open));
+}
+$("contactFloat").addEventListener("click", () => toggleContact());
+$("closeContact").addEventListener("click", () => toggleContact(false));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeDetails();
+    toggleContact(false);
+  }
+});
+
+$("currentYear").textContent = new Date().getFullYear();
+setupCountries();
+renderScholarships();
