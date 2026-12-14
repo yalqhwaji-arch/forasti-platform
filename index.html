@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061426">
+  <meta name="description" content="فرصتي FORASTI - المنح الدراسية وفرص التمويل والمشاريع.">
+  <title>فرصتي | FORASTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#"><span class="brand-mark">✧</span><span class="brand-copy"><strong>FORASTI</strong><small>فرصتي نحو المستقبل</small></span></a>
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <button class="nav-tab active" data-tab="scholarships">المنح الدراسية</button>
+        <button class="nav-tab" data-tab="student">حساب الطالب</button>
+        <button class="nav-tab" data-tab="admin">لوحة الإدارة</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> بوصلتك نحو مستقبلك</span>
+        <h1>فرصتك تبدأ <span>بخطوة</span></h1>
+        <h2>اكتشف آفاقاً جديدة لمستقبلك</h2>
+        <p>اكتشف المنح الدراسية والفرص التعليمية حول العالم، وتعرّف على الشروط والمواعيد وخطوات التقديم من مكان واحد.</p>
+        <button class="button button-gold" data-go-tab="scholarships">استكشف المنح <b>←</b></button>
+      </div>
+      <div class="hero-emblem" aria-hidden="true"><div class="emblem-ring"><div class="emblem-inner"><span class="emblem-star">✦</span><span class="emblem-cap">◆</span><span class="emblem-line"></span><span class="emblem-word">YOUR NEXT</span><span class="emblem-word gold-word">OPPORTUNITY</span></div></div></div>
+      <div class="hero-bottom-line"><span></span> فرص تعليمية • طموح بلا حدود • مستقبل أفضل <span></span></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>فرص متنوعة</span></div><div><strong>02</strong><span>معلومات واضحة</span></div><div><strong>03</strong><span>متابعة أسهل</span></div>
+    </section>
+
+    <section class="tab-panel active" id="scholarships">
+      <div class="section-heading"><div><span class="section-kicker">بوابة الفرص</span><h2>المنح الدراسية</h2><p>ابحث عن الفرصة المناسبة لمؤهلاتك وطموحك.</p></div><span class="results-count" id="resultsCount">منحتان تجريبيتان</span></div>
+      <div class="filters-panel">
+        <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث باسم المنحة أو الدولة..." autocomplete="off"></label>
+        <label class="select-field"><span>الدولة</span><select id="countryFilter"><option value="">جميع الدول</option></select></label>
+        <label class="select-field"><span>حالة المنحة</span><select id="statusFilter"><option value="">جميع الحالات</option><option value="open">مفتوحة الآن</option><option value="soon">تفتح قريباً</option><option value="closed">مغلقة</option></select></label>
+        <button class="button button-ghost" id="resetFilters">إعادة ضبط</button>
+      </div>
+      <div class="scholarship-grid" id="scholarshipGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>لم نعثر على نتائج</h3><p>جرّب تغيير كلمات البحث أو الفلاتر.</p></div>
+      <p class="demo-note">تنبيه: المنح المعروضة حالياً بيانات تجريبية لأغراض اختبار الموقع. يجب التحقق من الجهات الرسمية قبل التقديم.</p>
+    </section>
+
+    <section class="tab-panel" id="student">
+      <div class="section-heading"><div><span class="section-kicker">مساحتك الشخصية</span><h2>حساب الطالب</h2><p>تابع طلباتك وجهّز ملفك للتقديم على الفرص.</p></div></div>
+      <div class="coming-soon-card"><div class="coming-icon">♙</div><span class="status-pill status-soon">المرحلة الثانية</span><h3>ملفك الأكاديمي في مكان واحد</h3><p>ستتم إضافة إنشاء الحساب وتسجيل الدخول والملف الشخصي ورفع المستندات ومتابعة حالة الطلبات في المرحلة التالية.</p><ul><li>بيانات الطالب ومعلومات التواصل</li><li>جواز السفر والشهادات وكشف الدرجات</li><li>السيرة الذاتية ورسالة الدافع</li><li>متابعة الطلبات وحالتها</li></ul></div>
+    </section>
+
+    <section class="tab-panel" id="admin">
+      <div class="section-heading"><div><span class="section-kicker">إدارة المنصة</span><h2>لوحة الإدارة</h2><p>إدارة المنح والطلبات ومتابعة ملفات الطلاب.</p></div></div>
+      <div class="coming-soon-card"><div class="coming-icon">⚙</div><span class="status-pill status-soon">المرحلة الثانية</span><h3>تحكم كامل بمحتوى المنصة</h3><p>ستُضاف لوحة إدارة تتيح إضافة المنح وتعديلها وحذفها ومراجعة طلبات الطلاب ومرفقاتهم.</p><ul><li>إضافة منحة وتحديد مواعيدها وشروطها</li><li>تعديل بيانات المنح أو حذفها</li><li>عرض المتقدمين ومراجعة ملفاتهم</li><li>تحديث حالة كل طلب</li></ul></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">✧</span><span class="brand-copy"><strong>FORASTI</strong><small>فرصتي نحو المستقبل</small></span></a><p>© <span id="currentYear"></span> FORASTI. جميع الحقوق محفوظة.</p><a href="#" class="back-top">العودة للأعلى ↑</a></div></footer>
+
+  <button class="contact-float" id="contactFloat" aria-label="تواصل معنا" aria-expanded="false">✉</button>
+  <div class="contact-popover hidden" id="contactPopover" role="dialog" aria-labelledby="contactTitle">
+    <div class="popover-heading"><div><span class="section-kicker">ابقَ على تواصل</span><h3 id="contactTitle">تابع فرصتي</h3></div><button class="icon-close" id="closeContact" aria-label="إغلاق">×</button></div>
+    <p>تابع صفحاتنا لتصلك الفرص والتحديثات.</p>
+    <div class="social-links">
+      <a class="social-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><span>◉</span> واتساب <small>أضف رابطك</small></a>
+      <a class="social-link" href="https://t.me/forasti.platform" target="_blank" rel="noopener noreferrer"><span>➤</span> تيليجرام</a>
+      <a class="social-link" href="https://www.instagram.com/forasti.platform/" target="_blank" rel="noopener noreferrer"><span>◎</span> إنستغرام</a>
+      <a class="social-link" href="https://www.facebook.com/forasti.platform" target="_blank" rel="noopener noreferrer"><span>f</span> فيسبوك</a>
+      <a class="social-link" href="https://www.youtube.com/@forasti.platform" target="_blank" rel="noopener noreferrer"><span>▶</span> يوتيوب</a>
+    </div>
+    <small class="contact-hint">رابط واتساب عام حالياً؛ استبدله برابط قناتك أو رقم التواصل الصحيح قبل النشر.</small>
+  </div>
+
+  <div class="modal-backdrop hidden" id="scholarshipModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="scholarship-modal"><button class="icon-close modal-close" id="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
